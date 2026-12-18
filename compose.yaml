@@ -15,6 +15,10 @@ services:
       - NET_RAW
     security_opt:
       - no-new-privileges:true
+    environment:
+      - DIXIE_BANNER=off
+      - NO_COLOR
+      - TERM
     volumes:
       # Project mounted read-write at /workspace.
       # Relative paths resolve against this file's directory, so pass an
