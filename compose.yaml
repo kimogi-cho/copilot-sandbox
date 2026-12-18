@@ -1,0 +1,29 @@
+name: copilot-sandbox
+
+services:
+  copilot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: local/copilot-sandbox:latest
+    hostname: copilot-box
+    stdin_open: true
+    tty: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_RAW
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      # Project mounted read-write at /workspace.
+      # Relative paths resolve against this file's directory, so pass an
+      # absolute path when launching from elsewhere: PROJECT_DIR="$PWD".
+      - ${PROJECT_DIR:-.}:/workspace:rw
+      - copilot-root:/root
+    command: ["bash"]
+
+volumes:
+  copilot-root:
+    name: copilot-sandbox-root
+    external: true
