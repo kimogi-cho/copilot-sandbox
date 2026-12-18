@@ -2,8 +2,8 @@
 
 A locked-down container for running Copilot against a project directory. It
 builds `local/copilot-sandbox:latest` from the `kimogi/copilot-sandbox` base
-image (adding an `en_US.UTF-8` locale), then gives you a `bash` shell with your
-project mounted at `/workspace`.
+image, then gives you a `bash` shell with your
+project mounted at `/workspace`. Add any project specific extras in Dockerfile.
 
 The container:
 
@@ -18,17 +18,6 @@ The container:
 
 - Docker with the Compose plugin (`docker compose`)
 
-## One-time setup
-
-Create the volume that holds `/root`. Compose treats it as external (it is
-shared with `copilot-sandbox.sh`), so it will not create it for you:
-
-```sh
-docker volume create copilot-sandbox-root
-```
-
-Running this when the volume already exists does nothing, so it is always safe.
-
 ## Build the image
 
 ```sh
@@ -36,6 +25,10 @@ docker compose build
 ```
 
 Rebuild with `docker compose build --pull` to pick up a newer base image.
+
+## One-time setup
+
+On first container boot run `copilot` and follow the usual Copilot CLI setup steps. You only need to set it up once. After setup is done, you can quit the container and relaunch as many instances as you need.
 
 ## Run
 
@@ -71,22 +64,13 @@ end with `exec bash`:
 docker compose run --rm copilot bash -c 'git status; exec bash'
 ```
 
-## Using the script instead
-
-`copilot-sandbox.sh` runs the same container with plain `docker run`. It
-expects the image to be built already (`docker compose build`).
-
-```sh
-./copilot-sandbox.sh [PROJECT_DIR]   # default: current directory
-./copilot-sandbox.sh -h
-```
-
-Both share the `copilot-sandbox-root` volume, so state carries over between
-them.
-
-## Reset saved state
+## Reset saved state. Warning! This will erase all copilot system context including auth keys, and you'll have to set them up again.
 
 ```sh
 docker volume rm copilot-sandbox-root
 docker volume create copilot-sandbox-root
 ```
+
+## Base image repo
+
+More info on base image here [kimogi/ai-sandbox](https://github.com/kimogi/ai-sandbox)

@@ -30,4 +30,3 @@ services:
 volumes:
   copilot-root:
     name: copilot-sandbox-root
-    external: true
